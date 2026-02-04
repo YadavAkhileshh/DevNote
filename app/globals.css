@@ -1,26 +1,45 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Warm, calm, human-friendly palette */
+  --background: #fdfcf8;
+  /* Soft cream/stone background */
+  --foreground: #292524;
+  /* Warm dark gray (Stone-800) for text */
+  --card: #ffffff;
+  --card-foreground: #292524;
+  --primary: #ea580c;
+  /* Warm orange accent */
+  --primary-foreground: #ffffff;
+  --muted: #f5f5f4;
+  /* Stone-100 */
+  --muted-foreground: #78716c;
+  /* Stone-500 */
+  --border: #e7e5e4;
+  /* Stone-200 */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  /* Smooth scrolling for that human feel */
+  scroll-behavior: smooth;
+}
+
+@utility glass-panel {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

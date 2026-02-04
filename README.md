@@ -1,36 +1,152 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevNote Platform
 
-## Getting Started
+A full-stack developer productivity workspace built with Next.js, Sanity CMS, and Groq AI.
 
-First, run the development server:
+Dev Notes is designed as an internal knowledge platform that combines note-taking, blogging, AI assistance, global search, and workspace analytics into one unified application.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+This project demonstrates modern full-stack architecture using a **serverless + headless** approach without a traditional backend server.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Overview
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The goal of this project was to explore how a production-style application can be built using:
 
-## Learn More
+- Next.js as frontend + backend logic  
+- Sanity as a managed database and CMS  
+- Server Actions instead of REST APIs  
+- AI integration using Groq LLM  
 
-To learn more about Next.js, take a look at the following resources:
+The final result behaves like a real internal developer tool for capturing knowledge and generating technical content.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Core Features
 
-## Deploy on Vercel
+### Developer Notes
+A personal knowledge base powered by Sanity.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Notes managed via Sanity Studio  
+- Rendered using Next.js Server Components  
+- Dynamic routing for individual note pages  
+- Markdown rendering with typography support  
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+### AI Developer Assistant
+Integrated AI coding helper powered by Groq.
+
+- Ask programming questions directly in the app  
+- Server-side AI calls for secure key handling  
+- **One-click "Save as Note"** converts AI responses into knowledge base entries  
+- Builds a searchable history of AI conversations  
+
+---
+
+### Developer Blog (CMS + AI Generated)
+A complete blogging system.
+
+- Manual blog creation via Sanity CMS  
+- AI-generated blogs using Groq  
+- Automatic cover images via Unsplash  
+- Markdown rendering with Tailwind Typography  
+- Blog tags for future categorization  
+
+---
+
+### Global Search
+A unified search across the entire workspace.
+
+Searches across:
+- Notes  
+- Blogs  
+- AI chat history  
+
+Powered by GROQ queries using the `match` operator.
+
+---
+
+### Workspace Dashboard
+An analytics overview of the knowledge workspace.
+
+Displays:
+- Total Notes count  
+- Total Blogs count  
+- Total AI Chats count  
+- Recent activity feed  
+
+This transforms the project into a real internal productivity tool.
+
+---
+
+## Architecture
+
+This project follows a **Serverless Headless Architecture**.
+
+### Data Layer — Sanity Content Lake
+Sanity acts as:
+- Database  
+- CMS  
+- Admin dashboard  
+
+Schemas define:
+- Notes  
+- Blogs  
+- AI chats  
+
+Data is queried using **GROQ** instead of REST APIs.
+
+---
+
+### Application Layer — Next.js App Router
+
+Next.js handles:
+- Routing
+- Backend logic
+- Rendering
+
+Key concepts used:
+
+- Server Components for fast data fetching  
+- Server Actions for secure mutations  
+- No Express server required  
+
+---
+
+### AI Layer — Groq API
+
+AI features run entirely on the server to keep API keys secure.
+
+Used for:
+- AI chat responses  
+- AI blog generation  
+
+---
+
+## Skills Demonstrated
+
+This project reflects practical experience with modern full-stack development:
+
+- Next.js App Router architecture  
+- Server Components and Server Actions  
+- Headless CMS integration with Sanity  
+- Data modeling and GROQ querying  
+- Secure environment variable handling  
+- AI integration into real product workflows  
+- Designing scalable project structure  
+
+---
+
+## Key Learnings
+
+Through this project I learned how to:
+
+- Replace traditional REST APIs with Server Actions  
+- Use a headless CMS as a production database  
+- Build full-stack features without Express or MongoDB  
+- Integrate AI into real product workflows  
+- Design a scalable Next.js project from scratch  
+
+---
+
+This project represents a practical exploration of modern full-stack architecture and demonstrates the ability to build production-ready internal tools using current web technologies.
